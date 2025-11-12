@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: zadanie-nginx
+    typ: proxy
+  name: zadanie-nginx
+  annotations:
+    kubernetes.io/change-cause: "Dodane: etykieta typ=proxy, maxUnavailable=2"
+spec:
+  replicas: 5
+  selector:
+    matchLabels:
+      app: zadanie-nginx
+  strategy:
+    rollingUpdate:
+      maxUnavailable: 2
+    type: RollingUpdate
+  template:
+    metadata:
+      labels:
+        app: zadanie-nginx
+        typ: proxy
+    spec:
+      containers:
+      - image: nginx:1.17
+        name: nginx
+        resources: {}
+
